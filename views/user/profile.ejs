@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль - Go Girls</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .profile-avatar-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(216, 27, 96, 0.3), rgba(216, 27, 96, 0.5));
+            color: white;
+            font-weight: bold;
+            font-size: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid rgba(216, 27, 96, 0.2);
+        }
+        
+        /* Отступ между блоками Контакты и Сохраненные мероприятия */
+        .profile-section-spacing {
+            margin-bottom: 30px;
+        }
+        
+        /* Отступы между карточками мероприятий */
+        .profile-event-card {
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 1024px) {
+            .profile-avatar-placeholder {
+                width: 100px;
+                height: 100px;
+                font-size: 40px;
+            }
+            
+            .profile-section-spacing {
+                margin-bottom: 25px;
+            }
+            
+            .profile-event-card {
+                margin-bottom: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-avatar-placeholder {
+                width: 90px;
+                height: 90px;
+                font-size: 36px;
+            }
+            
+            .profile-section-spacing {
+                margin-bottom: 20px;
+            }
+            
+            .profile-event-card {
+                margin-bottom: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-avatar-placeholder {
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+                border-width: 3px;
+            }
+            
+            .profile-section-spacing {
+                margin-bottom: 15px;
+            }
+            
+            .profile-event-card {
+                margin-bottom: 12px;
+            }
+        }
+    </style>
+</head>
+<body class="profile-page">
+    <%- include('../partials/header', { currentPage: 'profile' }) %>
+    
+    <main class="main-content">
+        <div class="container">
+            <div class="profile-header">
+                <% if (user.photo) { %>
+                    <img src="<%= user.photo %>" alt="<%= user.firstName %>" class="profile-avatar">
+                <% } else { %>
+                    <div class="profile-avatar-placeholder">
+                        <%= user.firstName.charAt(0).toUpperCase() %>
+                    </div>
+                <% } %>
+                <h1 class="profile-name"><%= user.firstName %> <%= user.lastName %></h1>
+                <p class="profile-email"><%= user.email %></p>
+                
+                <div style="margin-top: 1rem;">
+                    <a href="/user/edit-profile" class="btn-primary">
+                        Редактировать профиль
+                    </a>
+                </div>
+            </div>
+
+            <!-- Блок контактной информации -->
+            <div class="row profile-section-spacing">
+                <div class="col">
+                    <div class="card">
+                        <h3 style="color: #d81b60; margin-bottom: 1rem;">Контактная информация</h3>
+                        <div class="contact-info-grid">
+                            <div class="contact-info-item">
+                                <div class="contact-info-label">Email</div>
+                                <div class="contact-info-value"><%= user.email %></div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-label">Телефон</div>
+                                <div class="contact-info-value"><%= user.phone %></div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-label">Имя</div>
+                                <div class="contact-info-value"><%= user.firstName %></div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-label">Фамилия</div>
+                                <div class="contact-info-value"><%= user.lastName %></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Блок сохраненных мероприятий -->
+            <div class="row">
+                <div class="col">
+                    <div class="card">
+                        <h3 style="color: #d81b60; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                            <span>Сохраненные мероприятия</span>
+                            <span class="saved-events-count"><%= savedEvents.length %></span>
+                        </h3>
+                        
+                        <% if (savedEvents && savedEvents.length > 0) { %>
+                            <div class="profile-saved-events">
+                                <div class="row">
+                                    <% savedEvents.forEach(event => { %>
+                                    <div class="col profile-event-card">
+                                        <div class="profile-event-card-inner">
+                                            <div class="profile-event-header">
+                                                <%= event.category %>
+                                            </div>
+                                            <div class="profile-event-content">
+                                                <h4 class="profile-event-title"><%= event.title %></h4>
+                                                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                                    <a href="/events/<%= event.id %>" class="btn-outline-primary" style="padding: 6px 12px; font-size: 0.85rem;">
+                                                        Подробнее
+                                                    </a>
+                                                    <form action="/events/<%= event.id %>/remove?_method=DELETE" method="POST" style="display: inline;">
+                                                        <button type="submit" class="btn-danger" style="background-color: #c2185b; color: white; padding: 6px 12px; font-size: 0.85rem; border-radius: 15px; border: none; cursor: pointer;" onclick="return confirm('Удалить мероприятие из сохраненных?')">
+                                                            Удалить
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <% }) %>
+                                </div>
+                            </div>
+                        <% } else { %>
+                            <div class="no-saved-events">
+                                <p>У вас пока нет сохраненных мероприятий.</p>
+                                <a href="/events">Перейти к мероприятиям →</a>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

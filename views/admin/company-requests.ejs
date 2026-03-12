@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заявки на поиск компании - Админ</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header', { currentPage: 'admin' }) %>
+    
+    <main class="main-content">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 style="color: #d81b60;">Заявки на поиск компании</h1>
+                <a href="/admin" class="btn-outline-primary">
+                    ← Назад в админку
+                </a>
+            </div>
+
+            <div class="card">
+                <% if (requests && requests.length > 0) { %>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Пользователь</th>
+                                <th>Интересы</th>
+                                <th>Описание</th>
+                                <th>Контакты</th>
+                                <th>Статус</th>
+                                <th>Дата</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% requests.forEach(request => { %>
+                            <tr>
+                                <td><%= request.id %></td>
+                                <td>
+                                    <% if (request.user) { %>
+                                        <div>
+                                            <strong><%= request.user.firstName %> <%= request.user.lastName %></strong><br>
+                                            <small style="color: #d81b60; opacity: 0.7;"><%= request.user.email %></small>
+                                        </div>
+                                    <% } else { %>
+                                        <span class="badge badge-warning">Пользователь удален</span>
+                                    <% } %>
+                                </td>
+                                <td><%= request.interests %></td>
+                                <td style="max-width: 200px;"><%= request.description %></td>
+                                <td><%= request.contactPreference %></td>
+                                <td>
+                                    <span class="badge <%= 
+                                        request.status === 'pending' ? 'badge-warning' : 
+                                        request.status === 'approved' ? 'badge-success' : 'badge-danger'
+                                    %>">
+                                        <%= 
+                                            request.status === 'pending' ? 'На рассмотрении' : 
+                                            request.status === 'approved' ? 'Одобрено' : 'Отклонено'
+                                        %>
+                                    </span>
+                                </td>
+                                <td><%= new Date(request.createdAt).toLocaleDateString('ru-RU') %></td>
+                                <td>
+                                    <div class="dropdown">
+                                        <button class="dropdown-toggle" type="button" id="dropdownMenuButton<%= request.id %>">
+                                            Изменить статус
+                                        </button>
+                                        <div class="dropdown-menu" id="dropdownMenu<%= request.id %>">
+                                            <form action="/admin/company-requests/<%= request.id %>/status?_method=PUT" method="POST">
+                                                <button type="submit" name="status" value="pending" class="dropdown-item <%= request.status === 'pending' ? 'active' : '' %>">
+                                                    На рассмотрении
+                                                </button>
+                                                <button type="submit" name="status" value="approved" class="dropdown-item <%= request.status === 'approved' ? 'active' : '' %>">
+                                                    Одобрить
+                                                </button>
+                                                <button type="submit" name="status" value="rejected" class="dropdown-item <%= request.status === 'rejected' ? 'active' : '' %>">
+                                                    Отклонить
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                <% } else { %>
+                    <p style="text-align: center; padding: 2rem; color: #d81b60;">Заявок на поиск компании пока нет</p>
+                <% } %>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+
+    <script>
+        // Dropdown для изменения статуса
+        document.querySelectorAll('.dropdown-toggle').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const dropdownId = this.id.replace('dropdownMenuButton', '');
+                const dropdownMenu = document.getElementById('dropdownMenu' + dropdownId);
+                
+                // Закрыть все другие dropdown
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                    if (menu !== dropdownMenu) {
+                        menu.classList.remove('show');
+                    }
+                });
+                
+                // Переключить текущий dropdown
+                dropdownMenu.classList.toggle('show');
+            });
+        });
+        
+        // Закрыть dropdown при клике вне
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                    menu.classList.remove('show');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

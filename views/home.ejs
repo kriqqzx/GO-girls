@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/header', { currentPage: 'home' }) %>
+    
+    <main class="main-content">
+        <div class="container">
+            <!-- Герой секция с картинкой -->
+          <!-- Герой секция с картинкой -->
+<section class="hero-section" style="
+    position: relative;
+    padding: 100px 40px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+">
+    <!-- Фоновая картинка из папки images -->
+    <div style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('/images/hero-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        z-index: 1;
+    "></div>
+    
+    <!-- Полупрозрачный розовый слой -->
+    <div style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(rgba(216, 27, 96, 0.85), rgba(173, 20, 87, 0.85));
+        z-index: 2;
+    "></div>
+    
+    <!-- Контент -->
+    <div style="position: relative; z-index: 3; max-width: 800px;">
+        <h1 style="
+            font-size: 3.2rem;
+            margin-bottom: 25px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        ">Ежедневные встречи в любом направлении</h1>
+        <p style="
+            font-size: 1.5rem;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+        ">Посещайте различные мероприятия, включая вечеринки, творческие мастер-классы и другие события</p>
+        <div style="
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        ">
+            <% if (!user) { %>
+                <a href="/register" class="btn" style="
+                    background-color: white;
+                    color: #d81b60;
+                    border: 2px solid white;
+                    padding: 16px 40px;
+                    font-size: 1.2rem;
+                    border-radius: 30px;
+                    font-weight: 700;
+                    transition: all 0.3s ease;
+                    text-decoration: none;
+                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+                ">Присоединиться</a>
+                <a href="/login" class="btn" style="
+                    background-color: transparent;
+                    color: white;
+                    border: 2px solid white;
+                    padding: 16px 40px;
+                    font-size: 1.2rem;
+                    border-radius: 30px;
+                    font-weight: 700;
+                    transition: all 0.3s ease;
+                    text-decoration: none;
+                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                ">Войти</a>
+            <% } else { %>
+                <a href="/events" class="btn" style="
+                    background-color: white;
+                    color: #d81b60;
+                    border: 2px solid white;
+                    padding: 16px 40px;
+                    font-size: 1.2rem;
+                    border-radius: 30px;
+                    font-weight: 700;
+                    transition: all 0.3s ease;
+                    text-decoration: none;
+                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+                ">Найти мероприятия</a>
+                <a href="/company/search" class="btn" style="
+                    background-color: transparent;
+                    color: white;
+                    border: 2px solid white;
+                    padding: 16px 40px;
+                    font-size: 1.2rem;
+                    border-radius: 30px;
+                    font-weight: 700;
+                    transition: all 0.3s ease;
+                    text-decoration: none;
+                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                ">Найти компанию</a>
+            <% } %>
+        </div>
+    </div>
+</section>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div style="width: 70px; height: 70px; border-radius: 50%; background-color: rgba(216, 27, 96, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                        <span style="font-size: 2rem; color: #d81b60;">1</span>
+                    </div>
+                    <h3>Найди команду</h3>
+                    <p>Создавайте или присоединяйтесь к компаниям для вечеринок и творческих мероприятий</p>
+                </div>
+                <div class="feature-card">
+                    <div style="width: 70px; height: 70px; border-radius: 50%; background-color: rgba(216, 27, 96, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                        <span style="font-size: 2rem; color: #d81b60;">2</span>
+                    </div>
+                    <h3>Посещайте мероприятия</h3>
+                    <p>Участвуйте в воркшопах, лекциях и встречах с популярными блоггерами</p>
+                </div>
+                <div class="feature-card">
+                    <div style="width: 70px; height: 70px; border-radius: 50%; background-color: rgba(216, 27, 96, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                        <span style="font-size: 2rem; color: #d81b60;">3</span>
+                    </div>
+                    <h3>Делитесь опытом</h3>
+                    <p>Обменивайтесь знаниями для укрепления связей и обогащения знаний</p>
+                </div>
+            </div>
+
+            <% if (events && events.length > 0) { %>
+            <div style="margin-top: 60px; margin-bottom: 40px;">
+                <h2 style="color: #d81b60; margin-bottom: 30px; text-align: center; font-size: 2.2rem;">Ближайшие мероприятия</h2>
+                
+                <!-- Воркшоп по программированию -->
+                <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(216, 27, 96, 0.1); margin-bottom: 40px; border: 2px solid rgba(216, 27, 96, 0.2);">
+                    <div style="display: flex; flex-wrap: wrap;">
+                      
+                        <div style="flex: 2; padding: 40px; min-width: 300px;">
+                            <h3 style="color: #d81b60; font-size: 1.8rem; margin-bottom: 15px;">Воркшоп по программированию</h3>
+                            <p style="color: #d81b60; line-height: 1.6; margin-bottom: 20px; font-size: 1.1rem;">
+                                Практический воркшоп по основам веб-разработки для начинающих. Изучите HTML, CSS и JavaScript на практике под руководством опытных разработчиков. Идеально для тех, кто хочет начать карьеру в IT.
+                            </p>
+                           
+                            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                                <a href="/events/1" class="btn" style="background-color: #d81b60; color: white; padding: 12px 30px;">Подробнее</a>
+                                <a href="/events" class="btn" style="background-color: transparent; color: #d81b60; border: 2px solid #d81b60; padding: 12px 30px;">Все мероприятия</a>
+                                <a href="/company/search" class="btn" style="background-color: transparent; color: #d81b60; border: 2px solid #d81b60; padding: 12px 30px;">Найти компанию</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+               <!-- Форма побуждения к действию с цветным фоном -->
+<div style="
+    background: linear-gradient(135deg, rgba(216, 27, 96, 0.9), rgba(173, 20, 87, 0.9));
+    padding: 60px 40px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 40px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(216, 27, 96, 0.25);
+">
+    <h3 style="
+        color: white; 
+        font-size: 2rem; 
+        margin-bottom: 20px; 
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    ">Не нашли подходящее мероприятие?</h3>
+    <p style="
+        color: white; 
+        max-width: 700px; 
+        margin: 0 auto 40px; 
+        line-height: 1.6; 
+        font-size: 1.2rem; 
+        font-weight: 500; 
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        opacity: 0.95;
+    ">
+        Присоединяйтесь к нашему сообществу и создавайте свои собственные события! Находите единомышленников и организуйте мероприятия по своим интересам.
+    </p>
+    <div style="display: flex; gap: 25px; justify-content: center; flex-wrap: wrap;">
+        <a href="/events" class="btn" style="
+            background-color: white;
+            color: #d81b60;
+            padding: 16px 45px;
+            font-size: 1.2rem;
+            min-width: 220px;
+            border-radius: 30px;
+            font-weight: 700;
+            border: 2px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        ">Смотреть все мероприятия</a>
+        <a href="/company/search" class="btn" style="
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 16px 45px;
+            font-size: 1.2rem;
+            min-width: 220px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        ">Найти компанию</a>
+    </div>
+</div>
+
+                <!-- Другие мероприятия -->
+                <h3 style="color: #d81b60; margin-bottom: 25px; text-align: center; font-size: 1.8rem;">Другие популярные мероприятия</h3>
+                <div class="features">
+                    <% events.forEach(event => { %>
+                    <div class="feature-card" style="position: relative; overflow: hidden;">
+                     
+                        <h3><%= event.title %></h3>
+                        <p><%= event.description.substring(0, 100) %>...</p>
+                       
+                      
+                        <a href="/events/<%= event.id %>" class="btn btn-small" style="margin-top: 15px;">Подробнее</a>
+                    </div>
+                    <% }) %>
+                </div>
+            </div>
+            <% } else { %>
+            <div style="margin-top: 60px; text-align: center; padding: 50px 20px; background: rgba(216, 27, 96, 0.05); border-radius: 15px; border: 2px solid rgba(216, 27, 96, 0.1);">
+                <h3 style="color: #d81b60; font-size: 1.8rem; margin-bottom: 20px;">Скоро появятся новые мероприятия!</h3>
+                <p style="color: #d81b60; max-width: 600px; margin: 0 auto 30px; line-height: 1.6;">
+                    Пока нет запланированных мероприятий, но вы можете стать первым организатором!
+                </p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <% if (user) { %>
+                        <a href="/company/search" class="btn" style="background-color: #d81b60; color: white; padding: 15px 40px; font-size: 1.1rem;">Найти компанию</a>
+                    <% } else { %>
+                        <a href="/register" class="btn" style="background-color: #d81b60; color: white; padding: 15px 40px; font-size: 1.1rem;">Присоединиться</a>
+                        <a href="/login" class="btn" style="background-color: transparent; color: #d81b60; border: 2px solid #d81b60; padding: 15px 40px; font-size: 1.1rem;">Войти</a>
+                    <% } %>
+                </div>
+            </div>
+            <% } %>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

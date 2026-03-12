@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог мероприятий - Go Girls</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="events-page">
+    <%- include('../partials/header', { currentPage: 'events' }) %>
+    
+    <main class="main-content">
+        <div class="container">
+            <h1 style="color: #d81b60; margin-bottom: 1rem;">Каталог мероприятий</h1>
+            <p style="color: #d81b60; opacity: 0.8; margin-bottom: 2rem;">Найдите подходящее мероприятие и присоединяйтесь к сообществу Go Girls</p>
+
+            <div class="search-box">
+                <form action="/events" method="GET" style="display: flex; gap: 1rem; width: 100%;">
+                    <input type="text" name="search" class="search-input" placeholder="Поиск мероприятий..." value="<%= search %>">
+                    <button type="submit" class="btn-primary">
+                        Найти
+                    </button>
+                    <a href="/events" class="btn-outline-primary">Сбросить</a>
+                </form>
+            </div>
+
+            <div class="filter-group">
+                <a href="/events" class="filter-btn <%= currentCategory === 'all' ? 'active' : '' %>">Все</a>
+                <% categories.forEach(category => { %>
+                    <a href="/events?category=<%= category %>" class="filter-btn <%= currentCategory === category ? 'active' : '' %>">
+                        <%= category %>
+                    </a>
+                <% }) %>
+            </div>
+
+            <% if (events && events.length > 0) { %>
+                <div class="row">
+                    <% events.forEach(event => { %>
+                    <div class="col">
+                        <div class="event-card">
+                            <div class="card-header">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="color: #d81b60; font-weight: 600;"><%= event.category %></span>
+                                    <span class="badge <%= 
+                                        event.status === 'active' ? 'badge-success' : 
+                                        event.status === 'completed' ? 'badge-primary' : 'badge-warning'
+                                    %>">
+                                        <%= 
+                                            event.status === 'active' ? 'Активно' : 
+                                            event.status === 'completed' ? 'Завершено' : 'Отменено'
+                                        %>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="event-content">
+                                <h3 class="event-title"><%= event.title %></h3>
+                                
+                                <p class="event-description"><%= event.description.substring(0, 120) %>...</p>
+                                
+                                <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
+                                    <a href="/events/<%= event.id %>" class="btn-primary" style="padding: 8px 16px;">
+                                        Подробнее
+                                    </a>
+                                    
+                                    <% if (user && event.status === 'active') { %>
+                                        <% if (event.currentParticipants < event.maxParticipants) { %>
+                                            <form action="/events/<%= event.id %>/apply" method="POST" style="display: inline;">
+                                                <button type="submit" class="btn-outline-primary" style="padding: 8px 16px;">
+                                                    Подать заявку
+                                                </button>
+                                            </form>
+                                        <% } else { %>
+                                            <span class="badge badge-danger" style="padding: 8px 12px;">Нет мест</span>
+                                        <% } %>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+                </div>
+            <% } else { %>
+                <div class="events-no-data">
+                    <div class="events-no-data-icon"></div>
+                    <h3 style="color: #d81b60; margin-bottom: 1rem;">Мероприятия не найдены</h3>
+                    <p style="color: #d81b60; opacity: 0.8;">Попробуйте изменить параметры поиска или загляните позже</p>
+                    <a href="/events" class="btn-primary" style="margin-top: 1rem; padding: 12px 30px;">
+                        Показать все мероприятия
+                    </a>
+                </div>
+            <% } %>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск компании - Go Girls</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Специфичные стили для страницы поиска компании */
+        .company-search-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            width: 100%;
+        }
+        
+        .pink-card {
+            background: linear-gradient(135deg, rgba(216, 27, 96, 0.08), rgba(216, 27, 96, 0.15));
+            border: 1px solid rgba(216, 27, 96, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+        }
+        
+        .white-card {
+            background: white;
+            border: 1px solid rgba(216, 27, 96, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(216, 27, 96, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d81b60;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-title {
+            color: #d81b60;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .step-description {
+            color: #d81b60;
+            opacity: 0.8;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .company-search-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .pink-card,
+            .white-card {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .pink-card,
+            .white-card {
+                padding: 20px;
+            }
+            
+            .step-item {
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+            
+            .step-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="search-company-page">
+    <%- include('../partials/header', { currentPage: 'search' }) %>
+    
+    <main class="main-content">
+        <div class="container">
+            <h1 style="color: #d81b60; margin-bottom: 1rem;">Поиск компании</h1>
+            <p style="color: #d81b60; opacity: 0.8; margin-bottom: 2rem;">Найдите единомышленников для совместных проектов, учебы или просто общения</p>
+
+            <div class="company-search-grid">
+                <!-- Левая карточка - нежно-розовая -->
+                <div class="pink-card">
+                    <h3 style="color: #d81b60; margin-bottom: 1.5rem;">Подать заявку на поиск компании</h3>
+                    
+                    <form action="/company/request" method="POST">
+                        <div class="form-group">
+                            <label for="interests" class="form-label">Ваши интересы и направления</label>
+                            <input type="text" id="interests" name="interests" class="form-control" 
+                                   placeholder="Например: программирование, дизайн, спорт, искусство..." required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description" class="form-label">Расскажите о себе и что ищете</label>
+                            <textarea id="description" name="description" class="form-control" rows="4" 
+                                      placeholder="Напишите о своих целях, проектах или просто чем хотите заниматься вместе с единомышленниками..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactPreference" class="form-label">Предпочитаемый способ связи</label>
+                            <select id="contactPreference" name="contactPreference" class="form-select" required>
+                                <option value="">Выберите способ связи</option>
+                                <option value="Email">Email</option>
+                                <option value="Telegram">Telegram</option>
+                                <option value="WhatsApp">WhatsApp</option>
+                                <option value="ВКонтакте">ВКонтакте</option>
+                                <option value="Телефон">Телефон</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" style="text-align: center; margin-top: 2rem;">
+                            <button type="submit" class="btn-primary" style="padding: 12px 40px; border-radius: 25px;">
+                                Подать заявку
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Правая карточка - белая -->
+                <div class="white-card">
+                    <h3 style="color: #d81b60; margin-bottom: 1.5rem;">Как это работает?</h3>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <div class="step-item">
+                            <div class="step-icon">1</div>
+                            <div class="step-content">
+                                <h4 class="step-title">Заполните заявку</h4>
+                                <p class="step-description">Опишите свои интересы и чем хотите заниматься</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-item">
+                            <div class="step-icon">2</div>
+                            <div class="step-content">
+                                <h4 class="step-title">Модерация заявки</h4>
+                                <p class="step-description">Администратор проверит и одобрит вашу заявку</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-item">
+                            <div class="step-icon">3</div>
+                            <div class="step-content">
+                                <h4 class="step-title">Поиск совпадений</h4>
+                                <p class="step-description">Мы подберем вам единомышленников с похожими интересами</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-item">
+                            <div class="step-icon">4</div>
+                            <div class="step-content">
+                                <h4 class="step-title">Начало общения</h4>
+                                <p class="step-description">Познакомьтесь и начните совместные проекты или общение</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

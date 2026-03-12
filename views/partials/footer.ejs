@@ -1,0 +1,57 @@
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <!-- Левый блок: Название и описание -->
+            <div class="footer-section">
+                <h3>Go Girls</h3>
+                <p>Посейщайте различные мероприятия, в том числе вечеринки, твоческие мастер-классы и другие события.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">TG</a>
+                    <a href="#" class="social-icon">VK</a>
+                    <a href="#" class="social-icon">IG</a>
+                </div>
+            </div>
+
+            <!-- Центральный блок: График работы -->
+            <div class="footer-section">
+                <h3>График работы поддержки</h3>
+                <p><strong>Пн-Пт:</strong> 9:00 - 21:00</p>
+                <p><strong>Сб-Вс:</strong> 10:00 - 18:00</p>
+                
+                <div class="contact-info">
+                    <h3 style="margin-top: 25px;">Контакты</h3>
+                    <p>г. Оренбург, ул. Ленинская, 15</p>
+                    <p>partygirls@gogirls.com</p>
+                    <p>+7 (950) 184-22-68</p>
+                </div>
+            </div>
+
+            <!-- Правый блок: Навигация -->
+            <div class="footer-section">
+                <h3>Навигация</h3>
+                <ul>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/events">Мероприятия</a></li>
+                    
+                    <% if (user) { %>
+                        <li><a href="/user/profile">Профиль</a></li>
+                        <li><a href="/company/search">Поиск компании</a></li>
+                        
+                        <% if (isAdmin) { %>
+                            <li><a href="/admin">Админ-панель</a></li>
+                        <% } %>
+                    <% } else { %>
+                        <li><a href="/login">Вход</a></li>
+                        <li><a href="/register">Регистрация</a></li>
+                    <% } %>
+                    
+                  
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Go Girls. Все права защищены.</p>
+        </div>
+    </div>
+</footer>

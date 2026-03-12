@@ -1,0 +1,66 @@
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <a href="/" class="logo">go <span>girls</span></a>
+            
+            <nav class="nav-links">
+                <a href="/" class="<%= currentPage === 'home' ? 'active' : '' %>">Главная</a>
+                <a href="/events" class="<%= currentPage === 'events' ? 'active' : '' %>">Мероприятия</a>
+                
+                <% if (user) { %>
+                    <% if (currentPage === 'search') { %>
+                        <a href="/company/search" class="active">Поиск компании</a>
+                    <% } else { %>
+                        <a href="/company/search">Поиск компании</a>
+                    <% } %>
+                    
+                    <% if (currentPage === 'profile') { %>
+                        <a href="/user/profile" class="active">Профиль</a>
+                    <% } else { %>
+                        <a href="/user/profile">Профиль</a>
+                    <% } %>
+                    
+                    <% if (isAdmin) { %>
+                        <% if (currentPage.startsWith('admin')) { %>
+                            <a href="/admin" class="active">Админ-панель</a>
+                        <% } else { %>
+                            <a href="/admin">Админ-панель</a>
+                        <% } %>
+                    <% } %>
+                    
+                    <div class="user-section">
+                        <div class="user-avatar" onclick="window.location.href='/user/profile'">
+                            <% if (user.photo) { %>
+                                <img src="<%= user.photo %>" alt="<%= user.firstName %>">
+                            <% } else { %>
+                                <%= user.firstName.charAt(0) %><%= user.lastName.charAt(0) %>
+                            <% } %>
+                        </div>
+                        <a href="/logout" class="btn btn-small">Выйти</a>
+                    </div>
+                <% } else { %>
+                    <div class="user-section">
+                        <a href="/login" class="btn">Войти</a>
+                        <a href="/register" class="btn btn-secondary">Регистрация</a>
+                    </div>
+                <% } %>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<% if (success_msg && success_msg.length > 0) { %>
+<div class="container">
+    <div class="alert alert-success">
+        <%= success_msg %>
+    </div>
+</div>
+<% } %>
+
+<% if (error_msg && error_msg.length > 0) { %>
+<div class="container">
+    <div class="alert alert-danger">
+        <%= error_msg %>
+    </div>
+</div>
+<% } %>

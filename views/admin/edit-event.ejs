@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование мероприятия - Админ</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header', { currentPage: 'admin' }) %>
+    
+    <main class="main-content">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 style="color: #d81b60;">Редактирование мероприятия</h1>
+                <a href="/admin/events" class="btn-outline-primary">
+                    ← Назад к списку
+                </a>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="card">
+                    <form action="/admin/events/<%= event.id %>?_method=PUT" method="POST">
+                        <div class="form-group">
+                            <label for="title">Название мероприятия</label>
+                            <input type="text" id="title" name="title" class="form-control" value="<%= event.title %>" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description">Описание</label>
+                            <textarea id="description" name="description" class="form-control" rows="4" required><%= event.description %></textarea>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                            <div class="form-group">
+                                <label for="date">Дата и время</label>
+                                <input type="datetime-local" id="date" name="date" class="form-control" 
+                                    value="<%= new Date(event.date).toISOString().slice(0,16) %>" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="location">Место проведения</label>
+                                <input type="text" id="location" name="location" class="form-control" value="<%= event.location %>" required>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                            <div class="form-group">
+                                <label for="category">Категория</label>
+                                <select id="category" name="category" class="form-select" required>
+                                    <option value="Образование" <%= event.category === 'Образование' ? 'selected' : '' %>>Образование</option>
+                                    <option value="Спорт" <%= event.category === 'Спорт' ? 'selected' : '' %>>Спорт</option>
+                                    <option value="Карьера" <%= event.category === 'Карьера' ? 'selected' : '' %>>Карьера</option>
+                                    <option value="Развлечения" <%= event.category === 'Развлечения' ? 'selected' : '' %>>Развлечения</option>
+                                    <option value="Волонтерство" <%= event.category === 'Волонтерство' ? 'selected' : '' %>>Волонтерство</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="maxParticipants">Максимальное количество участников</label>
+                                <input type="number" id="maxParticipants" name="maxParticipants" class="form-control" 
+                                    value="<%= event.maxParticipants %>" min="1" required>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                            <div class="form-group">
+                                <label for="currentParticipants">Текущее количество участников</label>
+                                <input type="number" id="currentParticipants" name="currentParticipants" class="form-control" 
+                                    value="<%= event.currentParticipants %>" min="0" max="<%= event.maxParticipants %>">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="status">Статус</label>
+                                <select id="status" name="status" class="form-select" required>
+                                    <option value="active" <%= event.status === 'active' ? 'selected' : '' %>>Активно</option>
+                                    <option value="completed" <%= event.status === 'completed' ? 'selected' : '' %>>Завершено</option>
+                                    <option value="cancelled" <%= event.status === 'cancelled' ? 'selected' : '' %>>Отменено</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                            <div class="form-group">
+                                <label for="organizer">Организатор</label>
+                                <input type="text" id="organizer" name="organizer" class="form-control" value="<%= event.organizer %>" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactEmail">Контактный email</label>
+                                <input type="email" id="contactEmail" name="contactEmail" class="form-control" value="<%= event.contactEmail %>" required>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <button type="submit" class="btn-primary" style="padding: 12px 40px;">
+                                Сохранить изменения
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

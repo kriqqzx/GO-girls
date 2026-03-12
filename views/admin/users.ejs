@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление пользователями - Админ</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header', { currentPage: 'admin' }) %>
+    
+    <main class="main-content">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 style="color: #d81b60;">Управление пользователями</h1>
+                <a href="/admin" class="btn-outline-primary">
+                    ← Назад в админку
+                </a>
+            </div>
+
+            <div class="card">
+                <% if (users && users.length > 0) { %>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Имя</th>
+                                <th>Email</th>
+                                <th>Телефон</th>
+                                <th>Роль</th>
+                                <th>Сохраненные мероприятия</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% users.forEach(user => { %>
+                            <tr>
+                                <td><%= user.id %></td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <% if (user.photo) { %>
+                                            <img src="<%= user.photo %>" alt="<%= user.firstName %>" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                        <% } else { %>
+                                            <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #ff69b4, #db7093); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                                <%= user.firstName.charAt(0).toUpperCase() %>
+                                            </div>
+                                        <% } %>
+                                        <div>
+                                            <strong><%= user.firstName %> <%= user.lastName %></strong>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><%= user.email %></td>
+                                <td><%= user.phone %></td>
+                                <td>
+                                    <span class="badge <%= user.role === 'admin' ? 'badge-primary' : 'badge-success' %>">
+                                        <%= user.role === 'admin' ? 'Админ' : 'Пользователь' %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <% if (user.savedEvents && user.savedEvents.length > 0) { %>
+                                        <span class="badge badge-primary">
+                                            <%= user.savedEvents.length %>
+                                        </span>
+                                    <% } else { %>
+                                        <span style="color: #d81b60; opacity: 0.7;">нет</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <div style="display: flex; gap: 5px;">
+                                        <a href="/admin/users/<%= user.id %>/edit" class="btn-outline-primary" style="padding: 5px 10px;">
+                                            ✏️
+                                        </a>
+                                        <% if (user.id !== locals.user.id) { %>
+                                            <form action="/admin/users/<%= user.id %>?_method=DELETE" method="POST" style="display: inline;">
+                                                <button type="submit" class="btn btn-danger" style="padding: 5px 10px; border: none; border-radius: 10px; cursor: pointer;" 
+                                                        onclick="return confirm('Вы уверены, что хотите удалить этого пользователя?')">
+                                                    🗑️
+                                                </button>
+                                            </form>
+                                        <% } %>
+                                    </div>
+                                </td>
+                            </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                <% } else { %>
+                    <p style="text-align: center; padding: 2rem; color: #d81b60;">Пользователей пока нет</p>
+                <% } %>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

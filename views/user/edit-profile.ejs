@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование профиля - Go Girls</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .upload-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 4px solid rgba(216, 27, 96, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(216, 27, 96, 0.3), rgba(216, 27, 96, 0.5));
+            color: white;
+            font-weight: bold;
+            font-size: 48px;
+            text-align: center;
+            line-height: 1;
+        }
+        
+        .upload-preview img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .upload-preview {
+                width: 120px;
+                height: 120px;
+                font-size: 40px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .upload-preview {
+                width: 100px;
+                height: 100px;
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body class="edit-profile-page">
+    <%- include('../partials/header', { currentPage: 'profile' }) %>
+    
+    <main class="main-content">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 15px;">
+                <h1 style="color: #d81b60;">Редактирование профиля</h1>
+                <a href="/user/profile" class="btn-outline-primary">
+                    ← Назад к профилю
+                </a>
+            </div>
+
+            <div class="row">
+                <div class="col" style="max-width: 800px; margin: 0 auto;">
+                    <div class="card">
+                        <form action="/user/update-profile?_method=PUT" method="POST" enctype="multipart/form-data">
+                            <div class="photo-upload-section">
+                                <% if (user.photo) { %>
+                                    <div class="upload-preview">
+                                        <img src="<%= user.photo %>" alt="Текущее фото">
+                                    </div>
+                                <% } else { %>
+                                    <div class="upload-preview">
+                                        <%= user.firstName.charAt(0).toUpperCase() %>
+                                    </div>
+                                <% } %>
+                                
+                                <div class="form-group">
+                                    <label for="photo" class="form-label">Загрузить новое фото</label>
+                                    <input type="file" id="photo" name="photo" class="form-control" accept="image/*">
+                                    <div class="photo-upload-hint">Рекомендуемый размер: 500x500 пикселей</div>
+                                </div>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                                <div class="form-group">
+                                    <label for="firstName" class="form-label">Имя</label>
+                                    <input type="text" id="firstName" name="firstName" class="form-control" value="<%= user.firstName %>" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="lastName" class="form-label">Фамилия</label>
+                                    <input type="text" id="lastName" name="lastName" class="form-control" value="<%= user.lastName %>" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" name="email" class="form-control" value="<%= user.email %>" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Телефон</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" value="<%= user.phone %>" required>
+                            </div>
+                            
+                            <div class="form-group" style="text-align: center; margin-top: 2rem;">
+                                <button type="submit" class="save-profile-btn">
+                                    Сохранить изменения
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+
+    <script>
+        // Превью загружаемого изображения
+        document.getElementById('photo').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.querySelector('.upload-preview');
+                    preview.innerHTML = ''; // Очищаем содержимое
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.alt = 'Новое фото';
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>

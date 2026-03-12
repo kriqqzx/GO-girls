@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= event.title %> - Go Girls</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="event-detail-page">
+    <%- include('../partials/header', { currentPage: 'events' }) %>
+    
+    <main class="main-content">
+        <div class="container">
+            <div class="event-detail-header">
+                <h1 class="event-detail-title"><%= event.title %></h1>
+                <a href="/events" class="btn-outline-primary">
+                    ← Назад к каталогу
+                </a>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <div class="event-detail-card">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 10px;">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <span class="badge badge-primary" style="font-size: 0.95rem; padding: 8px 16px;">
+                                    <%= event.category %>
+                                </span>
+                                <span class="badge <%= 
+                                    event.status === 'active' ? 'badge-success' : 
+                                    event.status === 'completed' ? 'badge-primary' : 'badge-warning'
+                                %>" style="font-size: 0.95rem; padding: 8px 16px;">
+                                    <%= 
+                                        event.status === 'active' ? 'Активно' : 
+                                        event.status === 'completed' ? 'Завершено' : 'Отменено'
+                                    %>
+                                </span>
+                            </div>
+                            
+                            <% if (user) { %>
+                                <% if (isSaved) { %>
+                                    <form action="/events/<%= event.id %>/remove?_method=DELETE" method="POST" class="save-button-form">
+                                        <button type="submit" class="btn-danger" style="padding: 10px 20px; font-weight: 600; display: flex; align-items: center; gap: 8px; border-radius: 20px; cursor: pointer; border: none; transition: all 0.3s ease;">
+                                            <span style="font-size: 1.2rem;">×</span> Удалить из сохраненных
+                                        </button>
+                                    </form>
+                                <% } else { %>
+                                    <form action="/events/<%= event.id %>/save" method="POST" class="save-button-form">
+                                        <button type="submit" class="btn-outline-primary" style="padding: 10px 20px; font-weight: 600; display: flex; align-items: center; gap: 8px; border-radius: 20px; cursor: pointer; background: transparent; color: #d81b60; border: 2px solid #d81b60; transition: all 0.3s ease;">
+                                            <span style="font-size: 1.2rem;">+</span> Сохранить мероприятие
+                                        </button>
+                                    </form>
+                                <% } %>
+                            <% } %>
+                        </div>
+                        
+                        <div class="event-info-grid">
+                            <div class="info-card">
+                                <div class="info-card-title">Дата и время</div>
+                                <div class="info-card-content">
+                                    <%= new Date(event.date).toLocaleDateString('ru-RU', { 
+                                        weekday: 'long', 
+                                        year: 'numeric', 
+                                        month: 'long', 
+                                        day: 'numeric',
+                                        hour: '2-digit',
+                                        minute: '2-digit'
+                                    }) %>
+                                </div>
+                            </div>
+                            
+                            <div class="info-card">
+                                <div class="info-card-title">Место проведения</div>
+                                <div class="info-card-content"><%= event.location %></div>
+                            </div>
+                            
+                            <div class="info-card">
+                                <div class="info-card-title">Участники</div>
+                                <div class="info-card-content">
+                                    <strong><%= event.currentParticipants %>/<%= event.maxParticipants %></strong> человек
+                                    <% if (event.currentParticipants >= event.maxParticipants) { %>
+                                        <div class="badge badge-danger" style="margin-top: 8px; font-size: 0.8rem;">Нет свободных мест</div>
+                                    <% } else { %>
+                                        <div style="margin-top: 8px; color: #d81b60; opacity: 0.8; font-size: 0.9rem;">
+                                            Осталось <%= event.maxParticipants - event.currentParticipants %> мест
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+                            
+                            <div class="info-card">
+                                <div class="info-card-title">Организатор</div>
+                                <div class="info-card-content"><%= event.organizer %></div>
+                            </div>
+                        </div>
+                        
+                        <div class="event-description-section">
+                            <h3 class="section-title">Описание мероприятия</h3>
+                            <div class="event-description-text">
+                                <%= event.description %>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-section">
+                            <h3 class="section-title">Контактная информация</h3>
+                            <div style="color: #d81b60;">
+                                <p><strong>Email для связи:</strong> <%= event.contactEmail %></p>
+                                <p><strong>Организатор:</strong> <%= event.organizer %></p>
+                            </div>
+                        </div>
+                        
+                        <% if (user && event.status === 'active') { %>
+                            <div class="event-actions">
+                                <% if (event.currentParticipants < event.maxParticipants) { %>
+                                    <form action="/events/<%= event.id %>/apply" method="POST" style="width: 100%;">
+                                        <button type="submit" class="btn-primary" style="padding: 12px 40px; font-size: 1.1rem; width: 100%; max-width: 400px; border-radius: 25px;">
+                                            Подать заявку на участие
+                                        </button>
+                                        <p style="color: #d81b60; opacity: 0.8; margin-top: 10px; font-size: 0.9rem;">
+                                            После подачи заявки с вами свяжется организатор
+                                        </p>
+                                    </form>
+                                <% } else { %>
+                                    <div class="no-seats-message">
+                                        <div class="message-icon">!</div>
+                                        <h4 style="color: #d81b60; margin-bottom: 10px;">Мест больше нет</h4>
+                                        <p style="color: #d81b60; opacity: 0.8;">На это мероприятие уже нет свободных мест. Попробуйте другие мероприятия или загляните позже.</p>
+                                        <a href="/events" class="btn-primary" style="margin-top: 15px; padding: 10px 30px; border-radius: 25px;">
+                                            Посмотреть другие мероприятия
+                                        </a>
+                                    </div>
+                                <% } %>
+                            </div>
+                        <% } %>
+                        
+                        <% if (!user) { %>
+                            <div class="auth-required-message">
+                                <div class="message-icon">!</div>
+                                <h4 style="color: #d81b60; margin-bottom: 10px;">Требуется авторизация</h4>
+                                <p style="color: #d81b60; opacity: 0.8;">Для подачи заявки на мероприятие необходимо войти в систему</p>
+                                <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px; flex-wrap: wrap;">
+                                    <a href="/login" class="btn-primary" style="border-radius: 25px;">
+                                        Войти
+                                    </a>
+                                    <a href="/register" class="btn-outline-primary" style="border-radius: 25px;">
+                                        Зарегистрироваться
+                                    </a>
+                                </div>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

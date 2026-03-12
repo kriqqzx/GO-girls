@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ панель - Go Girls</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-panel">
+    <%- include('../partials/header', { currentPage: 'admin' }) %>
+    
+    <main class="main-content admin-panel-fixed">
+        <div class="container admin-dashboard">
+            <h1 style="color: #d81b60; margin-bottom: 2rem;">Админ панель</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number"><%= usersCount %></div>
+                    <div class="stat-label">Пользователей</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number"><%= eventsCount %></div>
+                    <div class="stat-label">Мероприятий</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number"><%= pendingRequestsCount %></div>
+                    <div class="stat-label">Заявок на модерации</div>
+                </div>
+            </div>
+
+            <div class="card quick-actions-card">
+                <h3 class="card-title">Быстрые действия</h3>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 15px;">
+                    <a href="/admin/users" class="btn-primary">
+                        Управление пользователями
+                    </a>
+                    <a href="/admin/events" class="btn-primary">
+                        Управление мероприятиями
+                    </a>
+                    <a href="/admin/company-requests" class="btn-primary">
+                        Заявки на компанию
+                    </a>
+                    <a href="/admin/events/new" class="btn-outline-primary">
+                        + Создать мероприятие
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Последние пользователи</h3>
+                        </div>
+                        <div class="card-body">
+                            <% if (recentUsers && recentUsers.length > 0) { %>
+                                <div class="table-fixed-container">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Имя</th>
+                                                <th>Email</th>
+                                                <th>Роль</th>
+                                                <th>Действия</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% recentUsers.forEach(user => { %>
+                                            <tr>
+                                                <td><%= user.id %></td>
+                                                <td><%= user.firstName %> <%= user.lastName %></td>
+                                                <td><%= user.email %></td>
+                                                <td>
+                                                    <span class="badge <%= user.role === 'admin' ? 'badge-primary' : 'badge-success' %>">
+                                                        <%= user.role === 'admin' ? 'Админ' : 'Пользователь' %>
+                                                    </span>
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    <a href="/admin/users/<%= user.id %>/edit" class="btn-outline-primary" style="padding: 5px 10px; font-size: 0.85rem;">
+                                                        Изменить
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            <% }) %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            <% } else { %>
+                                <div class="no-data-message">
+                                    <div>
+                                        <p>Пользователей пока нет</p>
+                                    </div>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Ближайшие мероприятия</h3>
+                        </div>
+                        <div class="card-body">
+                            <% if (recentEvents && recentEvents.length > 0) { %>
+                                <div class="table-fixed-container">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Название</th>
+                                                <th>Дата</th>
+                                                <th>Категория</th>
+                                                <th>Участники</th>
+                                                <th>Действия</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% recentEvents.forEach(event => { %>
+                                            <tr>
+                                                <td><strong><%= event.title %></strong></td>
+                                                <td><%= new Date(event.date).toLocaleDateString('ru-RU') %></td>
+                                                <td><%= event.category %></td>
+                                                <td><%= event.currentParticipants %>/<%= event.maxParticipants %></td>
+                                                <td style="text-align: center;">
+                                                    <a href="/admin/events/<%= event.id %>/edit" class="btn-outline-primary" style="padding: 5px 10px; font-size: 0.85rem;">
+                                                        Изменить
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            <% }) %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            <% } else { %>
+                                <div class="no-data-message">
+                                    <div>
+                                        <p>Мероприятий пока нет</p>
+                                    </div>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+    
+    <!-- Скрипт для исправления выравнивания -->
+    <script>
+        // Быстрая проверка и исправление выравнивания
+        document.addEventListener('DOMContentLoaded', function() {
+            // Проверяем выравнивание контейнера
+            const container = document.querySelector('.container');
+            if (container) {
+                const containerRect = container.getBoundingClientRect();
+                const windowWidth = window.innerWidth;
+                
+                // Если контейнер не по центру
+                if (Math.abs(containerRect.left - (windowWidth - containerRect.width) / 2) > 10) {
+                    console.log('Исправляем выравнивание контейнера');
+                    container.style.marginLeft = 'auto';
+                    container.style.marginRight = 'auto';
+                }
+            }
+            
+            // Исправляем ширину таблиц
+            const tables = document.querySelectorAll('.table-fixed-container table');
+            tables.forEach(table => {
+                table.style.width = '100%';
+                table.style.tableLayout = 'auto';
+            });
+            
+            // Убеждаемся, что контент не выходит за границы
+            document.body.style.overflowX = 'hidden';
+        });
+        
+        // Также проверяем при изменении размера окна
+        window.addEventListener('resize', function() {
+            document.body.style.overflowX = 'hidden';
+        });
+    </script>
+</body>
+</html>
+</body>
+</html>
